@@ -45,7 +45,10 @@ def main():
         return
     if args.all == bool(args.id):
         parser.error('Use --all ou um identificador.')
-    selected = list(eligible.values()) if args.all else [eligible[args.id]]
+    policy_path = ROOT / 'distribution-policy.json'
+    archived = set(json.loads(policy_path.read_text(encoding='utf-8')).get('archived', [])) if policy_path.is_file() else set()
+    # Archived skills stay out of --all; asking for one by id still restores it.
+    selected = [row for row in eligible.values() if row['id'] not in archived] if args.all else [eligible[args.id]]
     destination = args.dest.expanduser().resolve()
     with tempfile.TemporaryDirectory(prefix='redoma-skills-') as temp:
         clones = {}
