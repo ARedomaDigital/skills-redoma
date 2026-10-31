@@ -1,6 +1,6 @@
 ---
-name: redoma-welcoming-mk5
-description: Apresente a biblioteca Redoma a iniciantes que colaram seu link na IA; mostre recursos reais, configure o primeiro uso e ensine a utilizar e contribuir com skills e código compartilhados.
+name: redoma-welcoming-mk6
+description: "Use quando alguém colar o link da biblioteca Redoma na IA, for iniciante ou perguntar como usar e contribuir: apresenta recursos reais, configura o primeiro uso e ensina a utilizar e contribuir com skills e código compartilhados."
 ---
 
 # Boas-vindas à biblioteca Redoma
