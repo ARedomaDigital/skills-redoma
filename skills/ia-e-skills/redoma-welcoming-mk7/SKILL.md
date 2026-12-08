@@ -1,5 +1,5 @@
 ---
-name: redoma-welcoming-mk6
+name: redoma-welcoming-mk7
 description: "Use quando alguém colar o link da biblioteca Redoma na IA, for iniciante ou perguntar como usar e contribuir: apresenta recursos reais, configura o primeiro uso e ensina a utilizar e contribuir com skills e código compartilhados."
 ---
 
@@ -72,6 +72,10 @@ Os destinos oficiais são [skills-redoma](https://github.com/ARedomaDigital/skil
 7. Confira hashes e recibos, localize uma skill instalada no aplicativo e realize uma pequena tarefa escolhida pela pessoa quando houver material e ferramenta. Registre o que foi instalado, descoberto e efetivamente testado como estados distintos.
 
 Configure automação apenas se solicitada. O padrão da equipe é uma tentativa na primeira mensagem humana do dia, no fuso `America/Sao_Paulo`, e pedidos explícitos. Preserve instruções existentes, adapte caminhos, não crie agendamento por intervalo/login e não duplique hooks. Sem executor validado para receber e instalar, identifique a coordenação pelo assistente e as etapas ainda manuais.
+
+## Responsável pelo registro diário
+
+Ao configurar o computador, pergunte **“Quem é o responsável que vai usar este perfil do Windows?”** se a pessoa ainda não tiver informado esse dado. Para instalações internas no Windows com a skill interna de registro diário disponível no catálogo da equipe, use o procedimento de identidade local da versão instalada. Grave a resposta com `scripts/identidade.py configure` usando a opção correspondente e confirme com `status`. Guarde a identificação no perfil, fora da pasta que recebe atualizações. Se já houver identidade válida em uma atualização, reutilize-a. Em caso de conflito ou de nome indisponível no verificador, sinalize a divergência e preserve a configuração existente. O restante da instalação pode seguir.
 
 ## Primeiro trabalho e como pedir melhor
 

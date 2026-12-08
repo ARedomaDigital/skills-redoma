@@ -1,5 +1,11 @@
 # Historico de mudancas - redoma-welcoming-mk5
 
+## mk7 · 08/12/2026
+
+- O primeiro acesso confirma quem usa o perfil do Windows. Quando o registro diário interno estiver disponível, grava e confere a configuração local.
+- Motivo informado por Lucas. A identidade deve ser distinta por perfil e sobreviver à atualização da skill.
+- A verificação ponta a ponta requer o ambiente do integrante e acesso ao Notion.
+
 ## 2026-10-31 - redoma-welcoming-mk6 (de redoma-welcoming-mk5)
 - **Mudou:** mark +1 (pasta e `name` renomeados).
 - **Motivo:** descricao com 'Use quando' (regra fixa de harness, pedido do Lucas 31/10/2026)

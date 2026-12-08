@@ -28,23 +28,24 @@
     },
     {
       "builtin": false,
-      "bytes": 16929,
+      "bytes": 18319,
       "category": "ia-e-skills",
       "dependencies": [],
       "description": "Use quando alguém colar o link da biblioteca Redoma na IA, for iniciante ou perguntar como usar e contribuir: apresenta recursos reais, configura o primeiro uso e ensina a utilizar e contribuir com skills e código compartilhados.",
       "files": {
-        "CHANGELOG.md": "97b2d15791531c396e49bd5c1cd0c55174a588d82a7fce99e1305694f76126bb",
-        "SKILL.md": "46ee35693399fefe25a565da384b69e1f3bbc00d2622b9f4bcd0adcf7e196c96",
-        "references/primeiro-acesso.md": "a5d25644c2007beceee463be796bbb9f715ee1d1ae6b540f36100bf81271c27b"
+        "CHANGELOG.md": "b0017216c4c19b7234a9df8d0b39b5706c64527f0c16247bd006f7f5870ee460",
+        "SKILL.md": "e625a34e5c2a1fe7b9cd2cbccbd4c5cf48231d3f7bae213430684a4f68bed136",
+        "references/primeiro-acesso.md": "1aad1899c776f3752528de927ba87d936676628393e2dcfaffaa7f6d78c3488f"
       },
-      "id": "redoma-welcoming-mk6",
+      "id": "redoma-welcoming-mk7",
       "licenses": [],
-      "name": "redoma-welcoming-mk6",
+      "name": "redoma-welcoming-mk7",
+      "optional_dependencies": [],
       "origin_types": [
         "pessoal"
       ],
-      "path": "skills/ia-e-skills/redoma-welcoming-mk6",
-      "sha256": "1144b59b6c6789b7c2f66628f914d8fb72d80f13e0f6cf41b58a68f14a790c46",
+      "path": "skills/ia-e-skills/redoma-welcoming-mk7",
+      "sha256": "e0624a8e684d29e6af7c66b49de5ecf1d831f3ed6aca668538f992d26794821f",
       "source_count": 1,
       "valid_metadata": true,
       "variant": false

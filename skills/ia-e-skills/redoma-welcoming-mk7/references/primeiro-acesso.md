@@ -9,3 +9,5 @@ Instale o que for compatível e autorizado, preserve minhas edições e me ajude
 Explique o objetivo de compartilhar os mesmos métodos de criação entre computadores e LLMs compatíveis. Confira se o recebimento automático está configurado; não declare que instalar esta skill já ativa isso. Se faltar, diga o que precisa ser configurado e testado. Ferramentas e acessos são próprios de cada máquina.
 
 Fale como uma pessoa da equipe: direto, próximo e sem texto de manual. Use “pra”, “a gente” e “vc” quando soar natural, com ortografia clara.
+
+Na instalação, confirme com a pessoa quem usa o perfil. Se o registro diário interno estiver disponível, aplique a configuração local descrita na versão instalada e valide a identidade antes de registrar no Notion.

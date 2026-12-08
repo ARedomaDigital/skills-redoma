@@ -1,7 +1,6 @@
 """Receive only: validate remote snapshots, preflight both catalogs, install approved skills."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
-import hashlib
 import importlib.util
 import json
 import os
@@ -59,34 +58,6 @@ def load_installer(snapshot, label):
     return module
 
 
-def tree_files(folder):
-    result={}
-    for path in folder.rglob('*'):
-        if path.is_symlink(): raise ValueError('Skill source contains a symbolic link.')
-        if path.is_file() and path.name!='.skills-equipe-install.json':
-            result[path.relative_to(folder).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
-    return result
-
-
-def prepare_retirements(entries, destination, backup):
-    """Retire an unchanged installed prior mark, preserve anything edited or unmanaged."""
-    family=lambda name: re.sub(r'-mk\d+$','',name)
-    desired={e['name'] for e in entries}
-    families={family(name) for name in desired}
-    actions=[]
-    if not destination.exists(): return actions
-    for path in destination.iterdir():
-        if not path.is_dir() or path.name in desired or family(path.name) not in families: continue
-        receipt_path=path/'.skills-equipe-install.json'
-        if path.is_symlink() or not receipt_path.is_file():
-            raise ValueError('Old mark is unmanaged: '+path.name)
-        receipt=json.loads(receipt_path.read_text(encoding='utf-8'))
-        if tree_files(path)!=receipt.get('files'):
-            raise ValueError('Old mark has local edits: '+path.name)
-        actions.append((path,backup/path.name))
-    return actions
-
-
 def synchronize(config):
     home=Path(config['home']).expanduser().resolve()
     state_dir=home/'.codex/hub/skills-events'
@@ -94,7 +65,7 @@ def synchronize(config):
     state_file=state_dir/'installed-heads.json'
     previous=json.loads(state_file.read_text()) if state_file.exists() else {}
     with lock(state_dir/'update.lock'), tempfile.TemporaryDirectory(prefix='snapshots-',dir=state_dir) as temp:
-        snapshots=[];heads={};all_entries=[]
+        snapshots=[];heads={};pending=[]
         for name in REPOS:
             path=Path(config['repositories'][name]).resolve()
             expected='https://github.com/ARedomaDigital/'+name+'.git'
@@ -111,33 +82,26 @@ def synchronize(config):
             extract_snapshot(archive,snapshot)
             module=load_installer(snapshot,name)
             entries=json.loads((snapshot/'catalog.json').read_text(encoding='utf-8'))['skills']
-            module.preflight(entries,destination,True)
-            snapshots.append((module,entries));all_entries.extend(entries)
-        names=[e['name'] for e in all_entries]
-        if len(names)!=len(set(names)): raise ValueError('Duplicated names across the catalogs.')
-        if previous==heads: return {'ok':True,'changed':False,'heads':heads}
-        stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')
-        retirements=prepare_retirements(all_entries,destination,state_dir/'backups'/stamp)
-        for source,target in retirements:
-            target.parent.mkdir(parents=True,exist_ok=True);source.rename(target)
-        try:
-            for module,entries in snapshots: module.install_group(entries,destination,True)
-        except Exception:
-            for source,target in retirements:
-                if not source.exists() and target.exists(): target.rename(source)
-            raise
-        # Refresh shared links through the pinned local installer runtime.
+            pending.extend(module.preflight(entries,destination,True))
+            snapshots.append((module,entries))
+        owners = {}
+        for module, entries in snapshots:
+            for entry in entries:
+                family, _ = module.mark(entry['name'])
+                if owners.setdefault(family, module) is not module:
+                    raise ValueError('The same skill family is listed in both catalogs.')
+        if previous == heads and not pending:
+            return {'ok': True, 'changed': False, 'heads': heads}
+        before = {path.name for path in destination.iterdir()} if destination.exists() else set()
+        for module, entries in snapshots:
+            module.install_group(entries, destination, True)
+        remaining = {path.name for path in destination.iterdir()} if destination.exists() else set()
+        retired = sorted(before - remaining)
         import configure_hub
-        for source,_ in retirements:
-            alias=home/'.claude/skills'/source.name
-            is_link=alias.is_symlink() or (hasattr(alias,'is_junction') and alias.is_junction())
-            if is_link and alias.resolve()==source.resolve():
-                if alias.is_symlink(): alias.unlink()
-                else: alias.rmdir()
         link_state=configure_hub.after_install(destination,home)
         if link_state.get('conflicts'): raise ValueError('Shared skill links need local reconciliation.')
         state_file.write_text(json.dumps(heads,indent=2),encoding='utf-8')
-        return {'ok':True,'changed':True,'heads':heads,'retired_marks':[p.name for p,_ in retirements]}
+        return {'ok':True,'changed':True,'heads':heads,'retired_marks':retired}
 
 
 def main():

@@ -100,6 +100,11 @@ o Claude recebe atalhos de diretorio em ~/.claude/skills para os mesmos arquivos
 Consulte tambem ~/.claude/skills quando a tarefa precisar de uma skill exclusiva
 dali. Nao copie nem sobrescreva uma versao local divergente para sincronizar.
 
+Nos chats de trabalho internos, ao primeiro avanço relevante, ative a skill
+interna de registro diário quando ela estiver instalada. Siga a identificação
+de primeiro uso apenas se o perfil ainda estiver sem responsável. Em seguida,
+use a identidade local nas próximas sessões e respeite a seção indicada pela skill.
+
 Os arquivos globais ~/.codex/AGENTS.md e ~/.claude/CLAUDE.md podem conter regras
 pessoais adicionais. Consulte apenas os trechos pertinentes da outra ferramenta;
 nao siga novamente imports ou blocos compartilhados ja lidos. Instrucoes de
