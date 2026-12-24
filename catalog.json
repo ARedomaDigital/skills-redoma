@@ -28,13 +28,13 @@
     },
     {
       "builtin": false,
-      "bytes": 18319,
+      "bytes": 18314,
       "category": "ia-e-skills",
       "dependencies": [],
       "description": "Use quando alguém colar o link da biblioteca Redoma na IA, for iniciante ou perguntar como usar e contribuir: apresenta recursos reais, configura o primeiro uso e ensina a utilizar e contribuir com skills e código compartilhados.",
       "files": {
         "CHANGELOG.md": "b0017216c4c19b7234a9df8d0b39b5706c64527f0c16247bd006f7f5870ee460",
-        "SKILL.md": "e625a34e5c2a1fe7b9cd2cbccbd4c5cf48231d3f7bae213430684a4f68bed136",
+        "SKILL.md": "4e2f86b2ccd0d938692485f7f0dedb7990dbace31396334a9fe98d0c138807d5",
         "references/primeiro-acesso.md": "1aad1899c776f3752528de927ba87d936676628393e2dcfaffaa7f6d78c3488f"
       },
       "id": "redoma-welcoming-mk7",
@@ -45,7 +45,7 @@
         "pessoal"
       ],
       "path": "skills/ia-e-skills/redoma-welcoming-mk7",
-      "sha256": "e0624a8e684d29e6af7c66b49de5ecf1d831f3ed6aca668538f992d26794821f",
+      "sha256": "7fafd55b5f246bcf958f2e8144e2bf761ac89374f7b95523364acd86b0e06ec0",
       "source_count": 1,
       "valid_metadata": true,
       "variant": false

@@ -91,7 +91,7 @@ Um integrante pode contribuir relatando uma falha, mostrando um resultado bom e 
 
 Para quem quiser contribuir com código, explique que scripts são as pequenas rotinas que executam instalação, testes ou organização. Identifique o arquivo e o problema, preserve mudanças existentes, prepare a alteração e rode os testes documentados. Uma correção de bug deve incluir regressão que reproduza a falha antes e passe depois. Não presuma que toda alteração de código seja uma skill nem lhe aplique um mark sem motivo.
 
-Para skills da equipe, use nome/pasta com `-mk1` na criação e incremente a cada versão; referências em texto usam o nome-base. O fluxo é: rascunho local, teste, pacote revisável, aprovação humana explícita do responsável para o hash exato e envio verificado. Leia `references/aprovacao.md` da skill de tutorial e `hub/SKILLS_EM_REVISAO.md` quando disponíveis nesta máquina. Teste bem-sucedido não autoriza o agente a aprovar. Qualquer edição invalida a aprovação anterior daquela versão.
+Para skills da equipe, use nome/pasta com `-mk1` na criação e incremente a cada versão; referências em texto usam o nome-base. O fluxo é: rascunho local, teste, pacote revisável, aprovação humana explícita do responsável para o hash exato e envio verificado. Leia `redoma-tutorial/references/aprovacao.md` e `hub/SKILLS_EM_REVISAO.md` quando disponíveis nesta máquina. Teste bem-sucedido não autoriza o agente a aprovar. Qualquer edição invalida a aprovação anterior daquela versão.
 
 Use o fluxo de contribuição documentado pelo repositório. Se exigir branch e pedido de revisão, explique esses termos no momento de usá-los. Sem permissão de escrita, prepare a proposta local e indique como entregá-la ao responsável, sem prometer envio. Nunca publique para testar acesso.
 
